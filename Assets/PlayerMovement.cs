@@ -1,26 +1,56 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
+    public TMP_Text pressToInteract;
     private CharacterController controller;
-    private Animator animat;
     private float moveSpeed = 10f;
     private float jumpHeight = 2f;
     private float gravityMagnitude = 9.81f;
     private float yVelocity;
+    private bool nearSign;
+    private string signMessage;
 
     // Start is called before the first frame update
     void Start()
     {
         controller = GetComponent<CharacterController>();
+        pressToInteract.gameObject.SetActive(false);
     }
 
+    public void signSignal(string signType)
+    {
+        pressToInteract.gameObject.SetActive(true);
+        pressToInteract.text = "Press E to interact";
+        nearSign = true;
+        if(signType == "POND")
+        {
+            signMessage = "Pond. Press F to interact";
+        }
+
+        else if(signType == "TOWN")
+        {
+            signMessage = "North: Mountains, East: Carnival games, South: Pond, West: Houses";
+        }
+    }
+
+    public void stopSignSignal()
+    {
+        nearSign = false;
+        pressToInteract.gameObject.SetActive(false);
+    }
     // Update is called once per frame
     void Update()
     {
+        if(nearSign && Input.GetKeyDown(KeyCode.E))
+        {
+            pressToInteract.text = signMessage;
+        }
+
         if(controller.isGrounded && Input.GetKeyDown(KeyCode.Space))
         {
             float power = Mathf.Sqrt(jumpHeight * 1.7f * gravityMagnitude);
