@@ -6,6 +6,7 @@ using UnityEngine;
 public class PlayerMovement : MonoBehaviour
 {
     private CharacterController controller;
+    private Animator animat;
     private float moveSpeed = 10f;
     private float jumpHeight = 2f;
     private float gravityMagnitude = 9.81f;
@@ -39,7 +40,15 @@ public class PlayerMovement : MonoBehaviour
         float moveX = Input.GetAxis("Horizontal") * moveSpeed;
         float moveZ = Input.GetAxis("Vertical") * moveSpeed;
         Vector3 move = new Vector3(moveX, 0f, moveZ);
+
+        if(move.magnitude > 1f)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(move);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 10f * Time.deltaTime);        
+        }
+    
         move.y = yVelocity;
         controller.Move(move * Time.deltaTime);
+    
     }
 }
