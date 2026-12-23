@@ -6443,6 +6443,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pressToInteract: {fileID: 0}
+  mode: 
 --- !u!136 &509765499
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -28788,6 +28789,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pressToInteract: {fileID: 486785020}
+  mode: TOWN
 --- !u!143 &7029684101247704320
 CharacterController:
   m_ObjectHideFlags: 0
@@ -29510,6 +29512,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pressToInteract: {fileID: 0}
+  mode: 
 --- !u!143 &8042989957319993011
 CharacterController:
   m_ObjectHideFlags: 0

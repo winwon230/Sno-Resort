@@ -14,6 +14,8 @@ public class PlayerMovement : MonoBehaviour
     private bool nearSign;
     private string signMessage;
     private string signType;
+    public string mode; //USE THIS TO STOP THE AUTO ROTATION FOR MINIGAMES
+    private Vector3 move;
 
     // Start is called before the first frame update
     void Start()
@@ -97,7 +99,7 @@ public class PlayerMovement : MonoBehaviour
             loadScene();
         }
 
-        if(controller.isGrounded && Input.GetKeyDown(KeyCode.Space))
+        if(controller.isGrounded && Input.GetKeyDown(KeyCode.Space) && mode != "FPV")
         {
             float power = Mathf.Sqrt(jumpHeight * 1.7f * gravityMagnitude);
             yVelocity = power;
@@ -113,11 +115,20 @@ public class PlayerMovement : MonoBehaviour
             yVelocity -= gravityMagnitude * Time.deltaTime;
         }
 
-        float moveX = Input.GetAxis("Horizontal") * moveSpeed;
+        float moveX = Input.GetAxis("Horizontal") * moveSpeed; //make local for fpv mode
         float moveZ = Input.GetAxis("Vertical") * moveSpeed;
-        Vector3 move = new Vector3(moveX, 0f, moveZ);
 
-        if(move.magnitude > 1f)
+        if(mode == "TOWN")
+        {
+            move = new Vector3(moveX, 0f, moveZ);
+        }
+
+        else if(mode == "FPV")
+        {
+            move = moveX * transform.right + moveZ * transform.forward;
+        }
+
+        if(move.magnitude > 1f && mode == "TOWN")
         {
             Quaternion targetRotation = Quaternion.LookRotation(move);
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 10f * Time.deltaTime);        

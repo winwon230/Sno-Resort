@@ -6,11 +6,12 @@ TagManager:
   tags:
   - Building
   - Sign
+  - RING
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - RING
   - Water
   - UI
   - 
