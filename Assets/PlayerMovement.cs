@@ -33,12 +33,12 @@ public class PlayerMovement : MonoBehaviour
         signType = type;
         if(signType == "POND")
         {
-            signMessage = "Pond. Press F to interact";
+            signMessage = "Pond. Pretty cool, huh";
         }
 
         else if(signType == "TOWN")
         {
-            signMessage = "North: Mountains, East: Games, South: Pond, West: Houses";
+            signMessage = "North: Snow plains, East: Games, South: Pond, West: Houses";
         }
 
         else if(signType == "PENGUIN1")
@@ -58,7 +58,7 @@ public class PlayerMovement : MonoBehaviour
 
         else if(signType == "MOUNTAIN")
         {
-            signMessage = "Looks like a tunnel. Press F to enter the snow racing menu";
+            signMessage = "Looks like a tunnel. Press F to drive a snow mobile";
         }
     }
 
@@ -77,7 +77,7 @@ public class PlayerMovement : MonoBehaviour
 
         else if(signType == "GAMES")
         {
-            //insert the scene for gaming
+            SceneManager.LoadSceneAsync(1);
         }
         Debug.Log("loadScene() triggered");
     }
