@@ -12,8 +12,10 @@ public class fpvCamCon : MonoBehaviour
     private float mouseSensitivity = 5f;
     private float netXRotation = 0f;
     private float ringsLeft = 10f;
-    private float forceMultiplier = 40f;
+    private float forceMultiplier = 10f;
     public TextMeshPro ringsLeftText;
+    public TextMeshProUGUI powerText;
+    private float power;
     // Start is called before the first frame update
     void Start()
     {
@@ -21,6 +23,7 @@ public class fpvCamCon : MonoBehaviour
         {
             Cursor.lockState = CursorLockMode.Locked;
         }
+        power = 4f;
     }
 
     // Update is called once per frame
@@ -45,11 +48,29 @@ public class fpvCamCon : MonoBehaviour
                 GameObject spawnedRing = Instantiate(ring, transform.position, transform.rotation);
                 Rigidbody rb = spawnedRing.GetComponentInChildren<Rigidbody>();
 
-                Vector3 force = new Vector3(0f, 3f, 4f); //add a force multiplier using the scroll wheel?
+                Vector3 force = new Vector3(0f, 3f, 4f); //add a force multiplier using the scroll wheel? done with the =- buttons
 
-                rb.AddRelativeForce(force * forceMultiplier);
+                float yError = Random.Range(-0.2f, 0.2f);
+                float zError = Random.Range(-0.2f, 0.2f); // add a note on the page to say that increasing power increases error 
+
+                force.y += yError;
+                force.z += zError;
+
+                rb.AddRelativeForce(force * forceMultiplier * power);
                 ringsLeft -= 1f;
             } 
         }
+
+        if (Input.GetKeyDown(KeyCode.Equals) && power <= 7f)
+        {
+            power += 1f;
+        }
+
+        else if(Input.GetKeyDown(KeyCode.Minus) && power > 5f)
+        {
+            power -= 1f;
+        }
+
+        powerText.text = "Toss strength: " + (power-3);
     }
 }
