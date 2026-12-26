@@ -15,6 +15,7 @@ public class fpvCamCon : MonoBehaviour //specifically for ring toss
     private float forceMultiplier = 10f;
     public TextMeshPro ringsLeftText;
     public TextMeshProUGUI powerText;
+    private ringTossGameManager manager;
     private float power;
     // Start is called before the first frame update
     void Start()
@@ -24,13 +25,18 @@ public class fpvCamCon : MonoBehaviour //specifically for ring toss
             Cursor.lockState = CursorLockMode.Locked;
         }
         power = 4f;
+        manager = FindFirstObjectByType<ringTossGameManager>();
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (Input.GetKeyDown(KeyCode.P))
+        {
+            manager.pause();
+        }
         ringsLeftText.text = "Rings left: " + ringsLeft;
-        if(gameMode == "FPV") //fpv is exclusive for ring toss rn
+        if(gameMode == "FPV" && Time.timeScale != 0f) //fpv is exclusive for ring toss rn
         {
             float yRotation = Input.GetAxis("Mouse X") * mouseSensitivity;
             float xRotation = Input.GetAxis("Mouse Y") * mouseSensitivity;
