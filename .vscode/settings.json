@@ -56,5 +56,5 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "Sno Resort.sln"
+    "dotnet.defaultSolution": "Sno-Resort.slnx"
 }
