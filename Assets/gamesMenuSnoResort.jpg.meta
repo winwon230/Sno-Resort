@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 30c88693cdd2744a298966079fc80e93
+guid: 92929d2ff1a1b4793b627a1f82c02693
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6866884477645006555
-    second: Sno resort minigames menu_0
+      213: -8093137584235052573
+    second: gamesMenuSnoResort_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,7 +100,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Sno resort minigames menu_0
+      name: gamesMenuSnoResort_0
       rect:
         serializedVersion: 2
         x: 0
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bd6aca3dc031c4f50800000000000000
-      internalID: 6866884477645006555
+      spriteID: 3e18e451f366faf80800000000000000
+      internalID: -8093137584235052573
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Sno resort minigames menu_0: 6866884477645006555
+      gamesMenuSnoResort_0: -8093137584235052573
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

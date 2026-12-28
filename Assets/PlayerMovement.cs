@@ -56,6 +56,16 @@ public class PlayerMovement : MonoBehaviour
             signMessage = "Legend says the king Ton got beaten in ring toss, and cursed the red stick to only work 1/3 of the time...";
         }
 
+        else if(signType == "PENGUIN4")
+        {
+            signMessage = "I used to be an olympic swimmer... Those were the days...";
+        }
+
+        else if(signType == "PENGUIN5")
+        {
+            signMessage = "I'll put you onto Duos if you can beat my high score of 152 in ring toss!";
+        }
+
         else if(signType == "GAMES")
         {
             signMessage = "Games house: Press F to enter the games menu"; //maybe a coroutine would work or send the sign smth?
@@ -63,7 +73,7 @@ public class PlayerMovement : MonoBehaviour
 
         else if(signType == "MOUNTAIN")
         {
-            signMessage = "Looks like a tunnel. Press F to drive a snow mobile";
+            signMessage = "Ha! Silly player. The mountains booked out today. Try hitting the games...";
         }
 
     }
