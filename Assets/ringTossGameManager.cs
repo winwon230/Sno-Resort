@@ -33,7 +33,7 @@ public class ringTossGameManager : MonoBehaviour
     public void quit()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(0);
+        SceneManager.LoadScene(1);
     }
 
     // Update is called once per frame

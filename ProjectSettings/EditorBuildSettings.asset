@@ -14,4 +14,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Ring toss.unity
     guid: b5fa51f9373224acc961d63beec02841
+  - enabled: 1
+    path: Assets/Scenes/Time's up.unity
+    guid: 05c2e5453545b438bb70f94be870fa38
   m_configObjects: {}
+  m_UseUCBPForAssetBundles: 0

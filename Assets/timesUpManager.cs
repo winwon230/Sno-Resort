@@ -1,6 +1,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class timesUpManager : MonoBehaviour
 {
@@ -19,10 +20,17 @@ public class timesUpManager : MonoBehaviour
     public TextMeshPro p3WinsText;
     public GameObject readyUpText;
     private bool gameOver;
+    public GameObject menu;
+
+    public Rigidbody p1rb;
+    public Rigidbody p2rb;
+    public Rigidbody p3rb;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Time.timeScale = 1f;
         bigClockText.text = "";
+        menu.SetActive(false);
     }
 
     public void startRound() //basically each player/bot has to individually get that time and then send it to the manager
@@ -100,21 +108,59 @@ public class timesUpManager : MonoBehaviour
             if(p1Wins >= 3f)
             {
                 print("player wins!");
+                p2rb.useGravity = true;
+                p3rb.useGravity = true;
                 gameOver = true;
             }
 
             else if(p2Wins >= 3f)
             {
                 print("player 2 wins!");
+                p1rb.useGravity = true;
+                p3rb.useGravity = true;
                 gameOver = true;
             }
 
             else if(p3Wins >= 3f)
             {
                 print("player 3 wins!");
+                p1rb.useGravity = true;
+                p2rb.useGravity = true;
                 gameOver = true;//add the menu that pops up here after this
             }
         }
 
+        if (gameOver)
+        {
+            menu.SetActive(true);
+        }
+
+        if (Input.GetKeyDown(KeyCode.P))
+        {
+            menu.SetActive(true);
+        }
+
+    }
+
+    public void pause()
+    {
+        Time.timeScale = 0f;
+        menu.SetActive(true);
+    }
+
+    public void unpause()
+    {
+        menu.SetActive(false);
+        Time.timeScale = 1f;
+    }
+
+    public void restart()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void quit()
+    {
+        SceneManager.LoadSceneAsync(1);
     }
 }
