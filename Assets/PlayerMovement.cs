@@ -93,7 +93,7 @@ public class PlayerMovement : MonoBehaviour
 
         else if(signType == "GAMES")
         {
-            SceneManager.LoadSceneAsync(1);
+            SceneManager.LoadSceneAsync(2);
         }
         Debug.Log("loadScene() triggered");
     }
