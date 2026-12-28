@@ -45,19 +45,19 @@ public class botTimeCon : MonoBehaviour
         {
             roll = Random.Range(0f, 1f);
             float posNegMultiplier = Random.Range(0, 2) == 0 ? -1: 1;
-            if(roll < 0.3f)//good
+            if(roll < 0.15f)//good
             {
-                float error = Random.Range(0f, 0.1f);
+                float error = Random.Range(0f, 0.2f);
                 time = manager.selectedTime + (posNegMultiplier * error);
             }
-            else if(roll >= 0.3f && roll < 0.8f)
+            else if(roll >= 0.15f && roll < 0.8f)
             {
-                float error = Random.Range(0.1f, 0.2f);
+                float error = Random.Range(0.2f, 0.4f);
                 time = manager.selectedTime + (posNegMultiplier * error);
             }
             else if(roll >= 0.8f)
             {
-                float error = Random.Range(0.2f, 0.4f);
+                float error = Random.Range(0.4f, 0.6f);
                 time = manager.selectedTime + (posNegMultiplier * error);
             }
             givenATime = true;
