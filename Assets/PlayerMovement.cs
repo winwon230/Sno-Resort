@@ -51,6 +51,11 @@ public class PlayerMovement : MonoBehaviour
             signMessage = "I think Ima head outa town soon. I need more cheese bols...";
         }
 
+        else if(signType == "PENGUIN3")
+        {
+            signMessage = "Legend says the king Ton got beaten in ring toss, and cursed the red stick to only work 1/3 of the time...";
+        }
+
         else if(signType == "GAMES")
         {
             signMessage = "Games house: Press F to enter the games menu"; //maybe a coroutine would work or send the sign smth?
@@ -60,6 +65,7 @@ public class PlayerMovement : MonoBehaviour
         {
             signMessage = "Looks like a tunnel. Press F to drive a snow mobile";
         }
+
     }
 
     public void stopSignSignal()
