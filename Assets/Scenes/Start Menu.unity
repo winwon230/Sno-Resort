@@ -2213,7 +2213,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2044598970}
   - component: {fileID: 2044598969}
-  - component: {fileID: 2044598968}
   m_Layer: 0
   m_Name: Penguen_Emperor_Mesh_Lite
   m_TagString: Untagged
@@ -2221,20 +2220,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &2044598968
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2044598967}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2b5e7a6f0bbf04aa2a30bc85b9cadd90, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  player: {fileID: 0}
-  signType: PENGUIN1
 --- !u!95 &2044598969
 Animator:
   serializedVersion: 7

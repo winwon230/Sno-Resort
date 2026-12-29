@@ -16,10 +16,12 @@ public class PlayerMovement : MonoBehaviour
     private string signType;
     public string mode; //USE THIS TO STOP THE AUTO ROTATION FOR MINIGAMES
     private Vector3 move;
+    public townMenuManager manager;
 
     // Start is called before the first frame update
     void Start()
     {
+        manager = FindFirstObjectByType<townMenuManager>();
         controller = GetComponent<CharacterController>();
         pressToInteract.gameObject.SetActive(false);
         cam = FindFirstObjectByType<Camera>();
@@ -100,6 +102,11 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (Input.GetKeyDown(KeyCode.P))
+        {
+            manager.pause();
+        }
+
         if(pressToInteract.gameObject != null)
         {
             pressToInteract.gameObject.transform.rotation = Quaternion.Lerp(pressToInteract.gameObject.transform.rotation, Quaternion.identity, 20f * Time.deltaTime);
