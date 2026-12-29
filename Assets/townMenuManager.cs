@@ -13,7 +13,7 @@ public class townMenuManager : MonoBehaviour
     public void pause()
     {
         menu.SetActive(true);
-        Time.timeScale = 1f;
+        Time.timeScale = 0f;
     }
     
     public void unpause()
